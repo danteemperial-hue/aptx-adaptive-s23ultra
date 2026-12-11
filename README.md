@@ -59,6 +59,7 @@ tools/make_manifest.py   pin SHA-256 of the files in inputs/
 tools/build_payload.py   builds the ported payload (needs NDK 26)
 tools/inject_payload.py  injects payload + patches into libbluetooth_jni.so
 tools/patch_hal.py       applies the three Seh HAL patches
+tools/package_module.py  builds and validates the installable module ZIP
 tools/patch_apk.md       Bluetooth.apk patch recipe
 module/                  KernelSU module: apply.sh, rollback.sh, action.sh, doctor.sh
 tests/test_gate.py       offline test of the stock-input gate (no device needed)
@@ -126,8 +127,17 @@ reviewable provenance.
    ```
 
 7. Put the three outputs into `module/payload/` as `libjni.so`,
-   `Bluetooth.apk` and `libseh.so`, zip the *contents* of `module/`, and
-   install through KernelSU.
+   `Bluetooth.apk` and `libseh.so`, then build the module archive:
+
+   ```sh
+   python tools/package_module.py
+   ```
+
+   The result is `dist/AptX-Adaptive-S23-Ultra-<version>.zip` with
+   `module.prop` at the archive root (what KernelSU expects). The packager
+   refuses to build if a payload is missing or does not look right, and checks
+   that the HAL really carries the three patches. `--template` produces a
+   structure-only archive without payloads — it is not installable.
 
 ## Tests
 

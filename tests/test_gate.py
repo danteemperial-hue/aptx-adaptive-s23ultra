@@ -160,6 +160,31 @@ def main():
                 ok, detail = False, f"{name}: stale {needle}"
     check("vendored payload sources patched", ok, detail)
 
+    pay = os.path.join(work, "payloads")
+    os.makedirs(pay, exist_ok=True)
+    shutil.copyfile(jni, os.path.join(pay, "libjni.so"))
+    shutil.copyfile(apk, os.path.join(pay, "Bluetooth.apk"))
+    shutil.copyfile(out_hal, os.path.join(pay, "libseh.so"))
+    modzip = os.path.join(work, "module.zip")
+    rc, out = run(os.path.join(TOOLS, "package_module.py"),
+                  "--payload-dir", pay, "--out", modzip)
+    check("module zip builds", rc == 0 and os.path.isfile(modzip), out)
+    if os.path.isfile(modzip):
+        with zipfile.ZipFile(modzip) as archive:
+            names = set(archive.namelist())
+        check("zip root is module contents",
+              "module.prop" in names and "apply.sh" in names
+              and not any(n.startswith("module/") for n in names))
+        check("zip carries the three payloads",
+              {"payload/libjni.so", "payload/Bluetooth.apk",
+               "payload/libseh.so"} <= names)
+
+    empty = os.path.join(work, "empty")
+    os.makedirs(empty, exist_ok=True)
+    rc, out = run(os.path.join(TOOLS, "package_module.py"),
+                  "--payload-dir", empty, "--out", os.path.join(work, "never.zip"))
+    check("package refuses without payloads", rc != 0 and "missing payloads" in out, out)
+
     print()
     if failures:
         print(f"{len(failures)} FAILED: {', '.join(failures)}")

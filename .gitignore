@@ -1,5 +1,6 @@
 # Build artefacts
 build/
+dist/
 Shizuka/
 __pycache__/
 *.pyc
