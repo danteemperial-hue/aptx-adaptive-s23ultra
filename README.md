@@ -49,6 +49,7 @@ docs/METHOD.md           technical method, offsets, patch bytes
 docs/RESULTS.md          on-device evidence and failed attempts
 docs/RECOVERY.md         recovery without ADB
 docs/ANNOUNCE.md         draft posts for XDA / 4PDA
+docs/FAQ.ru.md           Russian FAQ
 inputs/                  stock files you extract (gitignored) + manifest.json
 patches/port-vs-shizuka.diff   payload source changes vs Shizuka (GPL-2.0)
 payload/src/             vendored, already patched payload sources (GPL-2.0)
@@ -59,7 +60,7 @@ tools/build_payload.py   builds the ported payload (needs NDK 26)
 tools/inject_payload.py  injects payload + patches into libbluetooth_jni.so
 tools/patch_hal.py       applies the three Seh HAL patches
 tools/patch_apk.md       Bluetooth.apk patch recipe
-module/                  KernelSU module: apply.sh, rollback.sh, action.sh
+module/                  KernelSU module: apply.sh, rollback.sh, action.sh, doctor.sh
 tests/test_gate.py       offline test of the stock-input gate (no device needed)
 ```
 
@@ -158,6 +159,41 @@ See [docs/RECOVERY.md](docs/RECOVERY.md). Short version: power off, boot, delete
 `/data/adb/modules/aptxultimate` — the mounts are gone after the reboot and the
 module is inert. The modified `persist.*` properties stay until you have root
 again and run `rollback.sh`.
+
+## FAQ
+
+**It does not work on my S24/S25/other firmware.** That is expected: the hook
+addresses belong to one binary, not to a model. If `tools/check_inputs.py`
+fails, it is not your build. The porting notes are in `docs/METHOD.md`,
+section "Porting".
+
+**aptX Adaptive is gone after a reboot.** Mounts only exist at runtime; this is
+not a bug. Tap **Action** in KernelSU or run `apply.sh`.
+
+**Bluetooth does not start, or there is no sound after apply.** Run
+`rollback.sh` (or wait 60 seconds for the watchdog) and attach a `doctor.sh`
+archive to the issue. Nothing sticks: a reboot restores stock.
+
+**Can I use it without root?** No. A temporary root (DFRoot + KernelSU) is
+required to mount the replacement libraries and set the `persist.*` properties.
+
+**Why is aptX Lossless missing?** The controller QHS bits for this NVM layout
+were not found, and the Java-side type 12 is dropped by the native layer. This
+is a documented negative result in `docs/RESULTS.md`, not an unfinished feature.
+
+**Why is the APK debug-signed?** It is mounted over the APEX at runtime, and on
+this firmware the signature is not checked again. That is an observation, not a
+guarantee — another build may reject it.
+
+**Is it safe?** Nothing is written to a partition: only bind mounts and
+`setprop`. A reboot restores stock except for three `persist.*` properties,
+which `rollback.sh` restores. See `docs/RECOVERY.md`.
+
+**How do I report a problem?** Attach the output of `tools/check_inputs.py` and
+the archive produced by `doctor.sh` (model, firmware, properties, mounts, hashes
+and logs).
+
+Русская версия: [docs/FAQ.ru.md](docs/FAQ.ru.md).
 
 ## Support policy
 

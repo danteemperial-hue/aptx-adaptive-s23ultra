@@ -11,6 +11,10 @@ body:
         SM-S918B / S918BXXUAGZIF / CP2A.260605.016, temporary root. Reports from
         any other build are closed without investigation — please do not open
         them.
+
+        If you can, attach the archive produced by
+        `su -c 'sh /data/adb/modules/aptxultimate/doctor.sh'`
+        (it contains no audio and no personal data).
   - type: input
     id: model
     attributes:

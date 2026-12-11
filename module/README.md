@@ -10,6 +10,7 @@ module/
   apply.sh              # mount everything, safe to re-run after a reboot
   rollback.sh           # unmount everything, restore stock properties
   action.sh             # Action button: apply when unmounted, roll back when mounted
+  doctor.sh             # read-only diagnostics archive for bug reports
   uninstall.sh          # KernelSU hook: rollback, then remove staged copies
   payload/
     libjni.so           # patched libbluetooth_jni.so   (tools/inject_payload.py)
