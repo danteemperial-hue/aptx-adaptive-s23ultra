@@ -1,11 +1,11 @@
-# Draft announcements
+﻿# Draft announcements
 
-Ready-to-post text. Replace `<REPO_URL>` with the repository URL before posting.
+Ready-to-post text. Replace `https://github.com/danteemperial-hue/aptx-adaptive-s23ultra` with the repository URL before posting.
 Both drafts are deliberately short and link out instead of duplicating the docs.
 
 ## XDA (English)
 
-**Title:** [Research] aptX Adaptive on Galaxy S23 Ultra (SM-S918B) — native patch port
+**Title:** [Research] aptX Adaptive on Galaxy S23 Ultra (SM-S918B) вЂ” native patch port
 
 **Body:**
 
@@ -23,50 +23,50 @@ Both drafts are deliberately short and link out instead of duplicating the docs.
 >
 > **Limits, on purpose:** one device, one firmware, temporary root. Nothing
 > survives a reboot; there is no permanent install and no support for other
-> builds. aptX Lossless was attempted and does not work — the QHS bits for this
+> builds. aptX Lossless was attempted and does not work вЂ” the QHS bits for this
 > NVM layout were not found, and the Java-side type 12 is dropped natively. That
 > negative result is written up too.
 >
 > The repository has the method (offsets, deltas, patch bytes, the trampoline
 > rule), a stock-input gate that refuses to patch a foreign library, the module
-> scripts with rollback, and an offline test. No vendor files are distributed —
+> scripts with rollback, and an offline test. No vendor files are distributed вЂ”
 > you extract them from your own device and the scripts transform them.
 >
 > If `tools/check_inputs.py` fails on your build, that is the expected answer:
 > the offsets are per-firmware.
 >
-> Code, docs and recovery notes: `<REPO_URL>`
+> Code, docs and recovery notes: `https://github.com/danteemperial-hue/aptx-adaptive-s23ultra`
 
 ## 4PDA (Russian)
 
-**Заголовок:** aptX Adaptive на Galaxy S23 Ultra — исследовательский порт (SM-S918B, одна прошивка)
+**Р—Р°РіРѕР»РѕРІРѕРє:** aptX Adaptive РЅР° Galaxy S23 Ultra вЂ” РёСЃСЃР»РµРґРѕРІР°С‚РµР»СЊСЃРєРёР№ РїРѕСЂС‚ (SM-S918B, РѕРґРЅР° РїСЂРѕС€РёРІРєР°)
 
-**Текст:**
+**РўРµРєСЃС‚:**
 
-> Samsung выпускает S23 без aptX HD/Adaptive в стеке Bluetooth, хотя контроллер
-> и DSP умеют кодировать оба. Это порт подхода Shizuka (S25) на S23 Ultra:
-> нативный payload в `libbluetooth_jni.so`, токен в списке offload-кодеков
-> `Bluetooth.apk`, три байтовых патча в Seh HAL и пять свойств.
+> Samsung РІС‹РїСѓСЃРєР°РµС‚ S23 Р±РµР· aptX HD/Adaptive РІ СЃС‚РµРєРµ Bluetooth, С…РѕС‚СЏ РєРѕРЅС‚СЂРѕР»Р»РµСЂ
+> Рё DSP СѓРјРµСЋС‚ РєРѕРґРёСЂРѕРІР°С‚СЊ РѕР±Р°. Р­С‚Рѕ РїРѕСЂС‚ РїРѕРґС…РѕРґР° Shizuka (S25) РЅР° S23 Ultra:
+> РЅР°С‚РёРІРЅС‹Р№ payload РІ `libbluetooth_jni.so`, С‚РѕРєРµРЅ РІ СЃРїРёСЃРєРµ offload-РєРѕРґРµРєРѕРІ
+> `Bluetooth.apk`, С‚СЂРё Р±Р°Р№С‚РѕРІС‹С… РїР°С‚С‡Р° РІ Seh HAL Рё РїСЏС‚СЊ СЃРІРѕР№СЃС‚РІ.
 >
-> Проверено на SM-S918B / S918BXXUAGZIF / CP2A.260605.016 с временным root
-> (DFRoot + KernelSU): aptX Adaptive согласуется как 48 кГц / 24 бит / стерео и
-> играет на B&W Px7 S2 и Momentum True Wireless 4. aptX HD становится
-> выбираемым, появляется пункт aptX LL.
+> РџСЂРѕРІРµСЂРµРЅРѕ РЅР° SM-S918B / S918BXXUAGZIF / CP2A.260605.016 СЃ РІСЂРµРјРµРЅРЅС‹Рј root
+> (DFRoot + KernelSU): aptX Adaptive СЃРѕРіР»Р°СЃСѓРµС‚СЃСЏ РєР°Рє 48 РєР“С† / 24 Р±РёС‚ / СЃС‚РµСЂРµРѕ Рё
+> РёРіСЂР°РµС‚ РЅР° B&W Px7 S2 Рё Momentum True Wireless 4. aptX HD СЃС‚Р°РЅРѕРІРёС‚СЃСЏ
+> РІС‹Р±РёСЂР°РµРјС‹Рј, РїРѕСЏРІР»СЏРµС‚СЃСЏ РїСѓРЅРєС‚ aptX LL.
 >
-> Ограничения намеренные: один аппарат, одна прошивка, временный root. После
-> перезагрузки ничего не остаётся, постоянной установки нет, другие сборки не
-> поддерживаются. aptX Lossless не получился — QHS-биты для этой раскладки NVM
-> не найдены; отрицательный результат тоже описан.
+> РћРіСЂР°РЅРёС‡РµРЅРёСЏ РЅР°РјРµСЂРµРЅРЅС‹Рµ: РѕРґРёРЅ Р°РїРїР°СЂР°С‚, РѕРґРЅР° РїСЂРѕС€РёРІРєР°, РІСЂРµРјРµРЅРЅС‹Р№ root. РџРѕСЃР»Рµ
+> РїРµСЂРµР·Р°РіСЂСѓР·РєРё РЅРёС‡РµРіРѕ РЅРµ РѕСЃС‚Р°С‘С‚СЃСЏ, РїРѕСЃС‚РѕСЏРЅРЅРѕР№ СѓСЃС‚Р°РЅРѕРІРєРё РЅРµС‚, РґСЂСѓРіРёРµ СЃР±РѕСЂРєРё РЅРµ
+> РїРѕРґРґРµСЂР¶РёРІР°СЋС‚СЃСЏ. aptX Lossless РЅРµ РїРѕР»СѓС‡РёР»СЃСЏ вЂ” QHS-Р±РёС‚С‹ РґР»СЏ СЌС‚РѕР№ СЂР°СЃРєР»Р°РґРєРё NVM
+> РЅРµ РЅР°Р№РґРµРЅС‹; РѕС‚СЂРёС†Р°С‚РµР»СЊРЅС‹Р№ СЂРµР·СѓР»СЊС‚Р°С‚ С‚РѕР¶Рµ РѕРїРёСЃР°РЅ.
 >
-> В репозитории: методика (адреса, дельты, байты патчей), проверка входных
-> файлов, которая отказывается патчить чужую библиотеку, скрипты модуля с
-> откатом и офлайн-тест. Проприетарных файлов нет — свои стоковые библиотеки вы
-> извлекаете сами.
+> Р’ СЂРµРїРѕР·РёС‚РѕСЂРёРё: РјРµС‚РѕРґРёРєР° (Р°РґСЂРµСЃР°, РґРµР»СЊС‚С‹, Р±Р°Р№С‚С‹ РїР°С‚С‡РµР№), РїСЂРѕРІРµСЂРєР° РІС…РѕРґРЅС‹С…
+> С„Р°Р№Р»РѕРІ, РєРѕС‚РѕСЂР°СЏ РѕС‚РєР°Р·С‹РІР°РµС‚СЃСЏ РїР°С‚С‡РёС‚СЊ С‡СѓР¶СѓСЋ Р±РёР±Р»РёРѕС‚РµРєСѓ, СЃРєСЂРёРїС‚С‹ РјРѕРґСѓР»СЏ СЃ
+> РѕС‚РєР°С‚РѕРј Рё РѕС„Р»Р°Р№РЅ-С‚РµСЃС‚. РџСЂРѕРїСЂРёРµС‚Р°СЂРЅС‹С… С„Р°Р№Р»РѕРІ РЅРµС‚ вЂ” СЃРІРѕРё СЃС‚РѕРєРѕРІС‹Рµ Р±РёР±Р»РёРѕС‚РµРєРё РІС‹
+> РёР·РІР»РµРєР°РµС‚Рµ СЃР°РјРё.
 >
-> Если `tools/check_inputs.py` на вашей сборке не проходит — это ожидаемый
-> ответ, смещения привязаны к прошивке.
+> Р•СЃР»Рё `tools/check_inputs.py` РЅР° РІР°С€РµР№ СЃР±РѕСЂРєРµ РЅРµ РїСЂРѕС…РѕРґРёС‚ вЂ” СЌС‚Рѕ РѕР¶РёРґР°РµРјС‹Р№
+> РѕС‚РІРµС‚, СЃРјРµС‰РµРЅРёСЏ РїСЂРёРІСЏР·Р°РЅС‹ Рє РїСЂРѕС€РёРІРєРµ.
 >
-> Код и документация: `<REPO_URL>`
+> РљРѕРґ Рё РґРѕРєСѓРјРµРЅС‚Р°С†РёСЏ: `https://github.com/danteemperial-hue/aptx-adaptive-s23ultra`
 
 ## Notes
 
