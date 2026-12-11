@@ -1,0 +1,9 @@
+# Keep shell scripts LF: CRLF makes them fail on Android.
+* text=auto
+*.sh text eol=lf
+*.py text eol=lf
+*.md text eol=lf
+*.diff text eol=lf
+*.ld text eol=lf
+*.yml text eol=lf
+*.prop text eol=lf

@@ -1,0 +1,6 @@
+id=aptxultimate
+name=aptX Adaptive (S23 Ultra, research)
+version=1.2
+versionCode=3
+author=AptX-Adaptive-S23 contributors
+description=Runtime aptX Adaptive/HD enablement for SM-S918B on S918BXXUAGZIF: patched libbluetooth_jni.so, Bluetooth.apk and Seh audio HAL, mounted until reboot. apply.sh re-applies after a reboot, rollback.sh restores stock.

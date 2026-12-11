@@ -1,0 +1,15 @@
+# Build artefacts
+build/
+Shizuka/
+__pycache__/
+*.pyc
+tests/work/
+
+# Proprietary stock inputs: never commit them
+inputs/*
+!inputs/manifest.json
+!inputs/README.md
+
+# Module payloads are built locally
+module/payload/*
+!module/payload/.gitkeep

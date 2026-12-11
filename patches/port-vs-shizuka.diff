@@ -1,0 +1,156 @@
+--- shizuka/src/backends/samsung_dzif/aptx_ll_native.cpp
++++ port/src/backends/samsung_dzif/aptx_ll_native.cpp
+@@ -300,11 +300,11 @@
+     return true;
+ }
+ void *factory(int priority) {
+-    auto allocate = (void *(*)(size_t))(base() + 0xe62580);
++    auto allocate = (void *(*)(size_t))(base() + 0xe5fc00);
+     void *codec = allocate(0x1e0);
+     if (!codec)
+         return nullptr;
+-    ((void (*)(void *, int))(base() + 0x972f58))(codec, priority == 0 ? 1800 : priority);
++    ((void (*)(void *, int))(base() + 0x970614))(codec, priority == 0 ? 1800 : priority);
+     {
+         Lock lock(&table_lock);
+         if (!table[2]) {
+@@ -326,7 +326,7 @@
+     auto *p = (uint8_t *)codec;
+     if (!proxy(p + 0x1a0))
+         return false;
+-    ((void (*)(void *, int))(base() + 0x972f58))(storage, *(int *)(p + 0x58));
++    ((void (*)(void *, int))(base() + 0x970614))(storage, *(int *)(p + 0x58));
+     for (unsigned off = 0x60; off <= 0x160; off += 64) {
+         memcpy(storage + off, p + off, 64);
+         *(uint32_t *)(storage + off) = 2;
+@@ -474,8 +474,8 @@
+ }
+ extern "C" uint8_t s25_ll_sep_index(const uint8_t *address) {
+     uintptr_t b = (uintptr_t)&s25_anchor - 0x2000000;
+-    auto find = (void *(*)(void *, const uint8_t *))(b + 0x654d68);
+-    void *cache = *(void **)(b + 0xf14368);
++    auto find = (void *(*)(void *, const uint8_t *))(b + 0x651d68);
++    void *cache = *(void **)(b + 0xf0f368);
+     uint8_t index;
+     void *peer = cache && address ? find(cache, address) : nullptr;
+     return s25::ll::endpoint_index(peer, &index) ? index : tramp_ll_sep_index(address);
+--- shizuka/src/backends/samsung_dzif/aptx_ll_switch.cpp
++++ port/src/backends/samsung_dzif/aptx_ll_switch.cpp
+@@ -6,13 +6,13 @@
+ namespace {
+ uintptr_t base() { return (uintptr_t)&s25_anchor - 0x2000000; }
+ void *create_alarm() {
+-    return ((void *(*)(const char *, bool))(base() + 0xdee85c))("s25.ll.codec-switch", false);
++    return ((void *(*)(const char *, bool))(base() + 0xdf29c0))("s25.ll.codec-switch", false);
+ }
+ void schedule(void *alarm, uint64_t ms, void (*callback)(void *), void *context) {
+-    ((void (*)(void *, uint64_t, void (*)(void *), void *, void *, bool))(base() + 0xdef42c))(
++    ((void (*)(void *, uint64_t, void (*)(void *), void *, void *, bool))(base() + 0xdecaec))(
+         alarm, ms, callback, context, nullptr, true);
+ }
+-void release(void *buffer) { ((void (*)(void *)) * (uintptr_t *)(base() + 0xea6568))(buffer); }
++void release(void *buffer) { ((void (*)(void *)) * (uintptr_t *)(base() + 0xea1568))(buffer); }
+ // Constant initialization: no C++ runtime / guard / global constructors.
+ s25::ll::SwitchGate gate;
+ } // namespace
+--- shizuka/src/backends/samsung_dzif/coexist.cpp
++++ port/src/backends/samsung_dzif/coexist.cpp
+@@ -55,7 +55,7 @@
+     if (!s25::proxy_choose((capability || explicit_request) ? cap_slot : peer[12], rate, mode,
+                            &flags))
+         return 0x29;
+-    auto original = (uint8_t (*)(void *, const uint8_t *, bool, uint8_t *))(base() + 0x977290);
++    auto original = (uint8_t (*)(void *, const uint8_t *, bool, uint8_t *))(base() + 0x97494c);
+     uint8_t result = original(obj, peer, capability, out);
+     fix(obj);
+     if (result == 0) {
+@@ -71,7 +71,7 @@
+ extern "C" bool s25_adaptive_peer(void *obj, const uint8_t *peer) {
+     if (!s25::proxy_codec(peer))
+         return false;
+-    auto original = (bool (*)(void *, const uint8_t *))(base() + 0x9777b4);
++    auto original = (bool (*)(void *, const uint8_t *))(base() + 0x974e70);
+     uint64_t saved = *(uint64_t *)((uint8_t *)obj + 0x110);
+     bool result = original(obj, peer);
+     fix(obj);
+@@ -90,7 +90,7 @@
+         return tramp_factory(index, priority);
+     {
+         char text[128];
+-        auto prop = (int (*)(const char *, char *, const char *))(base() + 0xdf4e84);
++        auto prop = (int (*)(const char *, char *, const char *))(base() + 0xdf2544);
+         prop("bluetooth.a2dp.source.aptx_adaptive_priority.config", text, "6001");
+         unsigned v = 0;
+         for (unsigned i = 0; text[i]; i++) {
+@@ -100,11 +100,11 @@
+         }
+         priority = (int)v;
+     }
+-    auto allocate = (void *(*)(size_t))(base() + 0xe62580);
++    auto allocate = (void *(*)(size_t))(base() + 0xe5fc00);
+     void *obj = allocate(0x1e0);
+     if (!obj)
+         return nullptr;
+-    ((void (*)(void *, int))(base() + 0x9771c0))(obj, priority);
++    ((void (*)(void *, int))(base() + 0x97487c))(obj, priority);
+     while (__atomic_test_and_set(&vlock, __ATOMIC_ACQUIRE)) {
+     }
+     if (!adaptive_vtable[2]) {
+--- shizuka/src/backends/samsung_dzif/payload.cpp
++++ port/src/backends/samsung_dzif/payload.cpp
+@@ -233,7 +233,7 @@
+         return tramp_to_hal(out, codec);
+     // Reconstruct a real HD ABI view solely for the stock converter; never mutate the live object.
+     alignas(16) uint8_t view[0x1e0]{};
+-    auto ctor = (void (*)(void *, int))(base() + 0x9771c0);
++    auto ctor = (void (*)(void *, int))(base() + 0x97487c);
+     ctor(view, *(int *)((uint8_t *)codec + 0x58));
+     for (unsigned off = 0x60; off <= 0x160; off += 0x40) {
+         memcpy(view + off, (uint8_t *)codec + off, 64);
+--- shizuka/src/backends/samsung_dzif/ui.cpp
++++ port/src/backends/samsung_dzif/ui.cpp
+@@ -50,7 +50,7 @@
+ static constexpr jint kAdaptiveIndex = 7;
+ static constexpr jlong kAdaptiveId = 0xad00d7ffLL;
+ static jobject named_type(JNIEnv *env, int index) {
+-    auto *meta = (uintptr_t *)(base() + 0xeae890);
++    auto *meta = (uintptr_t *)(base() + 0xea9890);
+     if (!env || !meta[0] || !meta[1])
+         return nullptr;
+     jstring name = env->NewStringUTF(
+@@ -86,7 +86,7 @@
+     jobjectArray result = tramp_supported(env, object);
+     if (!result)
+         return result;
+-    auto *v = (s25::Vector *)(base() + 0xeae6c0);
++    auto *v = (s25::Vector *)(base() + 0xea96c0);
+     uintptr_t count = ((uintptr_t)v->end - (uintptr_t)v->begin) / 128;
+     if (!v->begin || count > 32 || (uintptr_t)v->end < (uintptr_t)v->begin)
+         return result;
+@@ -110,7 +110,7 @@
+             env->DeleteLocalRef(type);
+         }
+     if (!found) {
+-        auto *meta = (uintptr_t *)(base() + 0xeae890);
++        auto *meta = (uintptr_t *)(base() + 0xea9890);
+         jobjectArray extended = env->NewObjectArray(length + 2, (jclass)meta[0], nullptr);
+         if (!extended)
+             return result;
+@@ -132,7 +132,7 @@
+         env->DeleteLocalRef(result);
+         result = extended;
+     } else {
+-        auto *meta = (uintptr_t *)(base() + 0xeae890);
++        auto *meta = (uintptr_t *)(base() + 0xea9890);
+         jobjectArray extended = env->NewObjectArray(length + 1, (jclass)meta[0], nullptr);
+         if (!extended)
+             return result;
+@@ -151,7 +151,7 @@
+     }
+     if (found_ll)
+         return result;
+-    auto *llmeta = (uintptr_t *)(base() + 0xeae890);
++    auto *llmeta = (uintptr_t *)(base() + 0xea9890);
+     jsize llcount = env->GetArrayLength(result);
+     jobjectArray with_ll = env->NewObjectArray(llcount + 1, (jclass)llmeta[0], nullptr);
+     if (!with_ll)

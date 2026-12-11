@@ -1,0 +1,53 @@
+# SPDX-License-Identifier: GPL-2.0-only
+name: Bug report (SM-S918B / S918BXXUAGZIF only)
+description: Something in the documented pipeline does not behave as described on the supported build.
+title: "[bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This port supports **one** device and **one** firmware:
+        SM-S918B / S918BXXUAGZIF / CP2A.260605.016, temporary root. Reports from
+        any other build are closed without investigation — please do not open
+        them.
+  - type: input
+    id: model
+    attributes:
+      label: Model
+      placeholder: SM-S918B
+    validations:
+      required: true
+  - type: input
+    id: firmware
+    attributes:
+      label: Build number
+      description: Settings → About phone → Software information → Build number
+      placeholder: S918BXXUAGZIF
+    validations:
+      required: true
+  - type: textarea
+    id: check
+    attributes:
+      label: tools/check_inputs.py output
+      description: Paste the full output, including the OK/FAIL lines.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: /data/local/tmp/aptx-adaptive.log, and `logcat -d | grep -E "a2dp_get_selected|offload start failed|a2dp stream started"`.
+      render: text
+    validations:
+      required: true
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Confirmation
+      options:
+        - label: I am on SM-S918B / S918BXXUAGZIF and understand that other builds are out of scope.
+          required: true
+        - label: I ran apply.sh after the last reboot.
+          required: true
